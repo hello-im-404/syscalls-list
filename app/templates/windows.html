@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Windows Syscall Explorer ({{ arch }})</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div style="text-align: left; margin-bottom: 20px;">
+        <a href="{{ url_for('windows_index') }}"><button>&lt;&lt; BACK TO ARCH SELECT</button></a>
+    </div>
+
+    <div style="text-align: center; margin-bottom: 20px;">
+        <h1>WINDOWS {{ arch.upper() }} SYSCALLS</h1>
+        <p>Pick a build version (Sorted: 7 -> 8 -> 10 -> 11):</p>
+    </div>
+
+    <div class="grid-container">
+        {% for os_name, builds in all_versions %}
+        <div class="version-select">
+            <h3>{{ os_name }}</h3>
+            <ul>
+                {% for b in builds %}
+                <li><a href="{{ url_for('view_windows_syscalls', arch=arch, os_name=os_name, build=b) }}">{{ b }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="footer">
+        <hr>
+        <p>Pure Data Mode. Source: j00ru/windows-syscalls</p>
+    </div>
+</body>
+</html>

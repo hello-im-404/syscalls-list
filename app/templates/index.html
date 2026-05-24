@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ultimate Windows Syscall Explorer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div style="text-align: center; margin-bottom: 20px;">
+        <h1><img src="https://web.archive.org/web/20090829031535/http://geocities.com/Athens/Acropolis/2117/windows.gif" height="40"> Windows Syscall Explorer <img src="https://web.archive.org/web/20090829031535/http://geocities.com/Athens/Acropolis/2117/windows.gif" height="40"></h1>
+        <p>Pick a version to view system calls.</p>
+    </div>
+
+    <div class="grid-container">
+        {% for os_name, builds in all_versions.items() %}
+        <div class="version-select">
+            <h3>{{ os_name }}</h3>
+            <ul>
+                {% for b in builds %}
+                <li><a href="{{ url_for('view_syscalls', os_name=os_name, build=b) }}">{{ b }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="footer">
+        <hr>
+        <p>Copyright &copy; 1996-2026 Syscall Archive. Built with passion for retro computing.</p>
+        <p>
+            <img src="https://web.archive.org/web/20091022064506/http://geocities.com/CollegePark/Lab/4283/ie_logo.gif" height="25">
+            <img src="https://web.archive.org/web/20091024040924/http://geocities.com/Athens/Acropolis/2117/ns_logo.gif" height="25">
+        </p>
+    </div>
+</body>
+</html>

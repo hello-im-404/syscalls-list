@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>The Ultimate Syscall Archive</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div style="text-align: center; margin-top: 30px;">
+        <h1>THE ULTIMATE SYSCALL ARCHIVE</h1>
+        <h2>SELECT SYSTEM ARCHITECTURE:</h2>
+    </div>
+
+    <div class="home-container" style="gap: 20px;">
+        <a href="{{ url_for('linux_index') }}" class="big-tile" style="width: 250px;">
+            <img src="{{ url_for('static', filename='img/linux.jpg') }}" height="80" style="margin-bottom: 10px;">
+            LINUX
+        </a>
+        
+        <a href="{{ url_for('windows_index') }}" class="big-tile" style="width: 250px;">
+            <img src="{{ url_for('static', filename='img/windows.png') }}" height="70" style="margin-bottom: 10px;">
+            WINDOWS
+        </a>
+
+        <a href="{{ url_for('freebsd_index') }}" class="big-tile" style="width: 250px;">
+            <img src="{{ url_for('static', filename='img/freebsd.png') }}" height="70" style="margin-bottom: 10px;">
+            FREEBSD
+        </a>
+
+        <a href="{{ url_for('macos_index') }}" class="big-tile" style="width: 250px;">
+            <img src="{{ url_for('static', filename='img/macos.jpg') }}" height="70" style="margin-bottom: 10px;">
+            MACOS
+        </a>
+    </div>
+
+    <div class="footer">
+        <hr>
+        <p>100% LOCAL ASSETS MODE (USER VERIFIED)</p>
+        <p>STYLISH. MINIMALISTIC. RETRO. 2026</p>
+    </div>
+</body>
+</html>

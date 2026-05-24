@@ -1,0 +1,130 @@
+body {
+    background-color: #c0c0c0;
+    color: #000000;
+    font-family: "Courier New", Courier, monospace;
+    margin: 0;
+    padding: 20px;
+}
+
+h1, h2, h3 {
+    text-align: center;
+    color: #000080;
+    text-decoration: underline;
+    margin-top: 0;
+}
+
+
+.grid-container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 20px;
+    padding: 20px;
+    overflow-x: auto;
+    padding-bottom: 40px;
+}
+
+
+.home-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.big-tile {
+    width: 200px; 
+    height: 150px;
+    border: 3px outset #ffffff;
+    background-color: #dfdfdf;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #000080;
+    font-weight: bold;
+    font-size: 1.5em;
+    box-shadow: 6px 6px 0px #000000;
+    transition: transform 0.1s;
+}
+
+.big-tile:hover {
+    background-color: #ffffff;
+    color: #ff0000;
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0px #000000;
+}
+
+.big-tile:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px #000000;
+    border: 3px inset #ffffff;
+}
+
+.version-select {
+    border: 2px outset #ffffff;
+    padding: 10px;
+    background-color: #dfdfdf;
+    min-width: 250px;
+    box-shadow: 4px 4px 0px #000000;
+    flex: 0 0 auto;
+}
+
+.version-select h3 {
+    background-color: #000080;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 3px;
+    font-size: 1.1em;
+}
+
+table {
+    border: 2px outset #ffffff;
+    background-color: #c0c0c0;
+    margin: 20px auto;
+    border-collapse: collapse;
+    width: 95%;
+}
+
+th {
+    background-color: #000080;
+    color: #ffffff;
+    padding: 8px;
+    border: 1px inset #ffffff;
+}
+
+td {
+    padding: 6px;
+    border: 1px inset #ffffff;
+}
+
+tr.syscall-row:hover {
+    background-color: #ffff00;
+    cursor: pointer;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 0.8em;
+}
+
+button {
+    background-color: #c0c0c0;
+    border: 2px outset #ffffff;
+    padding: 5px 15px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+}
+
+
+.code-block { background: #ffffff; color: #000; padding: 15px; border: 2px inset #ffffff; overflow-x: auto; font-family: "Consolas", monospace; white-space: pre-wrap; border-left: 5px solid #000080; margin: 10px 0; }
+.description-text { line-height: 1.5; text-align: left; background: #f0f0f0; padding: 10px; border: 1px inset #fff; font-size: 0.95em; }
+
+.grid-container::-webkit-scrollbar { height: 12px; }
+.grid-container::-webkit-scrollbar-track { background: #dfdfdf; }
+.grid-container::-webkit-scrollbar-thumb { background: #c0c0c0; border: 2px outset #fff; }

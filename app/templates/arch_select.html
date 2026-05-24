@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ os_name }} Architecture Selection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div style="text-align: left; margin-bottom: 20px;">
+        <a href="{{ url_for('index') }}"><button>&lt;&lt; BACK TO MAIN</button></a>
+    </div>
+
+    <div style="text-align: center; margin-top: 50px;">
+        <h1>{{ os_name.upper() }} SYSCALL EXPLORER</h1>
+        <h2>SELECT TARGET ARCHITECTURE:</h2>
+    </div>
+
+    <div class="home-container">
+        {% for arch in arches %}
+        <a href="{{ url_for(os_name.lower() + '_syscalls' if os_name == 'Linux' else 'windows_builds', arch=arch) }}" class="big-tile">
+            {{ arch }}
+        </a>
+        {% endfor %}
+    </div>
+
+    <div class="footer">
+        <hr>
+        <p>Copyright &copy; 1996-2026 Syscall Architect</p>
+    </div>
+</body>
+</html>

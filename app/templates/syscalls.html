@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ os_name }} Syscalls</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .search-box { text-align: center; margin: 20px 0; }
+        .search-container { display: inline-block; border: 2px outset #ffffff; background: #dfdfdf; padding: 10px; box-shadow: 4px 4px 0px #000; }
+        #searchInput { padding: 5px; font-family: 'Courier New'; border: 2px inset #fff; width: 350px; font-weight: bold; }
+table { width: 80% !important; } /* We make the table already, since there are no descriptions */
+    </style>
+</head>
+<body>
+    <div style="text-align: left; margin-bottom: 20px;">
+        <a href="{{ url_for('index') }}"><button>&lt;&lt; BACK TO MAIN</button></a>
+    </div>
+
+    <h1>{{ os_name }} System Call Table</h1>
+    <h2 style="text-decoration: none;">Build/Arch: {{ build }}</h2>
+
+    <div class="search-box">
+        <div class="search-container">
+            <label for="searchInput" style="font-weight: bold; color: #000080;">SEARCH FUNCTION:</label>
+            <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="Type function name...">
+        </div>
+    </div>
+
+    <center>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th width="60%">Symbol Name</th>
+                    <th width="20%">ID (Dec)</th>
+                    <th width="20%">ID (Hex)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sc in syscalls %}
+                <tr class="syscall-row">
+                    <td style="text-align: left; padding-left: 20px;"><strong>{{ sc.name }}</strong></td>
+                    <td>{{ sc.id }}</td>
+                    <td><code>{{ sc.hex_id }}</code></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </center>
+
+    <div class="footer">
+        <hr>
+        <p>Pure Number Mode Enabled. No fluff, just syscalls.</p>
+    </div>
+
+    <script>
+        function filterTable() {
+            var input = document.getElementById("searchInput");
+            var filter = input.value.toUpperCase();
+            var tr = document.querySelectorAll(".syscall-row");
+            tr.forEach(row => {
+                var td = row.getElementsByTagName("td")[0];
+                if (td) {
+                    var txt = td.textContent || td.innerText;
+                    row.style.display = txt.toUpperCase().indexOf(filter) > -1 ? "" : "none";
+                }
+            });
+        }
+    </script>
+</body>
+</html>
